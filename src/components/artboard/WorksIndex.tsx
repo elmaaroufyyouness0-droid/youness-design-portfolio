@@ -106,7 +106,6 @@ export function WorksIndex({ items }: { items: Project[] }) {
                 <span className="tech-label text-muted-soft hidden sm:block">{p.category}</span>
               </button>
             );
-          )
           }) : (
             <p className="py-6 text-sm text-muted-soft" role="status">Aucun projet ne correspond à ces critères.</p>
           )}

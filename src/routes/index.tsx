@@ -11,7 +11,7 @@ import { WorksIndex } from "@/components/artboard/WorksIndex";
 import { ProjectArtboard } from "@/components/artboard/ProjectArtboard";
 import { ContactArtboard } from "@/components/artboard/ContactArtboard";
 import { Footer } from "@/components/site/Footer";
-import { projects } from "@/lib/projects";
+import { publishedProjects as projects } from "@/lib/portfolio";
 
 export const Route = createFileRoute("/")({
   head: () => ({

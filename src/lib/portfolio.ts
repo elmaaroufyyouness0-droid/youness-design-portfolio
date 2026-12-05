@@ -46,7 +46,12 @@ export function accentOf(p: Project) {
   return ACCENTS[p.slug] ?? "#B6D65A";
 }
 
-export const publishedProjects = projects;
+/**
+ * Projects visitors can reach from the site. Coming-soon projects stay in the
+ * data (and their direct routes keep working) but have no entry point.
+ * To re-enable them, drop the filter below.
+ */
+export const publishedProjects = projects.filter((p) => !p.comingSoon);
 
 export function artboardId(slug: string) {
   return `artboard-${slug}`;
@@ -59,6 +64,6 @@ export function artboardNumber(index: number) {
 /** Distinct categories present in the real data, in first-appearance order. */
 export function projectCategories() {
   const seen: string[] = [];
-  for (const p of projects) if (!seen.includes(p.category)) seen.push(p.category);
+  for (const p of publishedProjects) if (!seen.includes(p.category)) seen.push(p.category);
   return seen;
 }

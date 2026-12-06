@@ -30,7 +30,7 @@ export function ComingSoon({
   text,
   title,
   category,
-  badge = "In Progress",
+  badge = "En cours",
 }: {
   theme: Theme;
   heading: string;
@@ -68,7 +68,7 @@ export function ComingSoon({
               className="mt-5 text-sm md:text-base font-semibold tracking-[0.4em] uppercase animate-[fade-in_1s_ease-out_.3s_both]"
               style={{ color: t.accent }}
             >
-              Coming Soon
+              Bientôt disponible
             </div>
             <p className="mt-6 text-cream/85 text-base md:text-lg leading-[1.7] animate-[fade-in_1s_ease-out_.4s_both]">
               {text}

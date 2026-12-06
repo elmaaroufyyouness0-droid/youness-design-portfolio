@@ -41,7 +41,7 @@ export function ScrollProgress() {
         aria-hidden="true"
         className="hidden xl:flex fixed left-5 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-3 select-none"
       >
-        <span className="tech-label text-muted-soft [writing-mode:vertical-rl] rotate-180">Scroll</span>
+        <span className="tech-label text-muted-soft [writing-mode:vertical-rl] rotate-180">Défiler</span>
         <div className="relative h-40 w-px bg-white/15">
           <div className="absolute left-0 top-0 w-px bg-[color:var(--lime)]" style={{ height: `${pct}%` }} />
         </div>

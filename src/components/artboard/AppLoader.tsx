@@ -46,7 +46,7 @@ export function AppLoader() {
     >
       <div className="relative w-[min(78vw,520px)]">
         <div className="mark-frame absolute -inset-6 md:-inset-10" />
-        <div className="tech-label text-[color:var(--lime)]">Artboard 01 — Portfolio 2026</div>
+        <div className="tech-label text-[color:var(--lime)]">Planche 01 — Portfolio 2026</div>
         <div className="mt-3 text-cream font-bold tracking-[-0.03em] text-[8vw] md:text-5xl leading-none">
           EL MAAROUFY
           <br />

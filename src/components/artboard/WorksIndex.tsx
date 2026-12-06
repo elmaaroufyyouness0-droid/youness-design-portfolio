@@ -34,7 +34,7 @@ export function WorksIndex({ items }: { items: Project[] }) {
   return (
     <section id="works" className="artboard relative py-20 md:py-28" aria-label="Sélection de projets">
       <div className="artboard-inner">
-        <SectionRule num="04" title="Selected Works" note={`${items.length} planches · défilement continu`} />
+        <SectionRule num="04" title="Projets sélectionnés" note={`${items.length} planches · défilement continu`} />
 
         <Reveal className="mt-8 max-w-[760px]" y={24}>
           <p className="text-lg md:text-xl text-cream/85 leading-relaxed">

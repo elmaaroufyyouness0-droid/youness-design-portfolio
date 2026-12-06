@@ -4,8 +4,8 @@ import { useMemo, useState } from "react";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { projects } from "@/lib/projects";
-import { sortGallery, fileNumber, titleFromUrl } from "@/lib/imageMeta";
-import { CONTAIN_SLUGS } from "@/lib/portfolio";
+import { sortGallery, fileNumber, captionFromAlt } from "@/lib/imageMeta";
+import { CONTAIN_SLUGS, publishedProjects } from "@/lib/portfolio";
 import { Lightbox } from "@/components/site/Lightbox";
 import { ComingSoon } from "@/components/site/ComingSoon";
 
@@ -43,9 +43,12 @@ export const Route = createFileRoute("/projects/$slug")({
 function ProjectPage() {
   const { slug } = Route.useParams();
   const p = projects.find((x) => x.slug === slug)!;
-  const idx = projects.findIndex((x) => x.slug === p.slug);
-  const prev = projects[(idx - 1 + projects.length) % projects.length];
-  const next = projects[(idx + 1) % projects.length];
+  // Prev/next only cycles through published projects; hidden ones keep their route.
+  const nav = publishedProjects;
+  const navIdx = nav.findIndex((x) => x.slug === p.slug);
+  const idx = navIdx === -1 ? 0 : navIdx;
+  const prev = nav[navIdx === -1 ? nav.length - 1 : (idx - 1 + nav.length) % nav.length]!;
+  const next = nav[navIdx === -1 ? 0 : (idx + 1) % nav.length]!;
 
   const gallery = useMemo(() => (p.gallery ? sortGallery(p.gallery) : []), [p.gallery]);
   const heroImg = p.comingSoon ? (p.cover ?? null) : (gallery[0]?.url ?? p.cover ?? null);
@@ -61,6 +64,8 @@ function ProjectPage() {
           <img
             src={heroImg}
             alt={p.alt}
+            loading="lazy"
+            decoding="async"
             className={`absolute inset-0 w-full h-full animate-[fade-in_1.1s_ease-out] ${
               p.comingSoon || CONTAIN_SLUGS.has(p.slug) ? "object-contain p-8 md:p-16" : "object-cover"
             }`}
@@ -70,11 +75,11 @@ function ProjectPage() {
         )}
         <div className={`absolute inset-0 bg-gradient-to-t from-[color:var(--bg-main)] ${CONTAIN_SLUGS.has(p.slug) ? "via-[color:var(--bg-main)]/30 to-[color:var(--bg-main)]/10" : "via-[color:var(--bg-main)]/70 to-[color:var(--bg-main)]/40"}`} />
         <div className="relative z-10 mx-auto max-w-[1280px] w-full reveal">
-          <Link to="/" className="inline-flex items-center gap-2 text-sm text-cream/80 hover:text-[color:var(--lime)]">
+          <Link to="/" className="relative z-10 flex w-fit items-center gap-2 text-sm text-cream/80 hover:text-[color:var(--lime)]">
             <ArrowLeft className="h-4 w-4" /> Retour aux projets
           </Link>
-          <span className="mt-6 inline-block text-xs tracking-[0.22em] uppercase text-[color:var(--lime)]">{p.category}</span>
-          <h1 className="mt-3 font-bold tracking-[-0.03em] text-cream text-4xl sm:text-6xl md:text-7xl lg:text-[88px] leading-[0.95] max-w-5xl">
+          <span className="mt-6 block text-xs leading-relaxed tracking-[0.22em] uppercase text-[color:var(--lime)]">{p.category}</span>
+          <h1 className="mt-4 font-bold [overflow-wrap:anywhere] tracking-[-0.03em] text-cream text-4xl sm:text-6xl md:text-7xl lg:text-[88px] leading-[0.95] max-w-5xl">
             {p.title}
           </h1>
           {p.subtitle && <p className="mt-3 text-cream/70 text-lg md:text-2xl">{p.subtitle}</p>}
@@ -85,10 +90,10 @@ function ProjectPage() {
       {/* INFO */}
       <section className="px-5 md:px-12 lg:px-[72px] py-12 md:py-20">
         <div className="mx-auto max-w-[1280px] grid sm:grid-cols-2 lg:grid-cols-4 gap-8 border-y border-soft py-10">
-          <Info label="Category" value={p.secondaryCategory ? `${p.category} · ${p.secondaryCategory}` : p.category} />
+          <Info label="Catégorie" value={p.secondaryCategory ? `${p.category} · ${p.secondaryCategory}` : p.category} />
           <Info label="Type" value={p.contextLabel ?? p.type} />
-          <Info label="Tools" value={p.tools.join(", ")} />
-          <Info label="Role" value={p.role ?? "Design graphique / Projet de formation"} />
+          <Info label="Outils" value={p.tools.join(", ")} />
+          <Info label="Rôle" value={p.role ?? "Design graphique / Projet de formation"} />
         </div>
       </section>
 
@@ -98,7 +103,7 @@ function ProjectPage() {
           <span className="text-xs tracking-[0.22em] uppercase text-[color:var(--lime)]">À propos du projet</span>
           <p className="mt-4 text-cream/90 text-lg md:text-xl leading-[1.65]">{p.description}</p>
           <div className="mt-8 rounded-2xl border border-soft bg-card-soft p-6">
-            <div className="text-xs tracking-[0.22em] uppercase text-muted-soft">Deliverables</div>
+            <div className="text-xs tracking-[0.22em] uppercase text-muted-soft">Livrables</div>
             <p className="mt-2 text-cream/85 leading-relaxed">{p.deliverables}</p>
           </div>
           {p.documentUrl ? (
@@ -131,9 +136,9 @@ function ProjectPage() {
         <div className="mx-auto max-w-[1280px]">
           <div className="flex items-end justify-between gap-6 flex-wrap">
             <div>
-              <span className="text-xs tracking-[0.22em] uppercase text-[color:var(--lime)]">{p.carousel ? "Carousel" : "Gallery"}</span>
+              <span className="text-xs tracking-[0.22em] uppercase text-[color:var(--lime)]">{p.carousel ? "Carrousel" : "Galerie"}</span>
               <h2 className="mt-2 text-3xl md:text-5xl font-bold tracking-tight text-cream">
-                {p.carousel ? "Les publications du carousel" : "Visuels du projet"}
+                {p.carousel ? "Les publications du carrousel" : "Visuels du projet"}
               </h2>
             </div>
             {p.carousel ? (
@@ -160,7 +165,7 @@ function ProjectPage() {
                       className="group relative block w-full aspect-square overflow-hidden rounded-2xl border border-soft bg-card-soft text-left transition-all hover:-translate-y-1 hover:border-[color:var(--lime)]/55 hover:shadow-[0_30px_70px_-30px_rgba(182,214,90,0.45)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--lime)]"
                       aria-label={`Agrandir ${g.alt}`}
                     >
-                      <img src={g.url} alt={g.alt} loading="lazy" className="absolute inset-0 w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.04]" />
+                      <img src={g.url} alt={g.alt} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.04]" />
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                       <div className="pointer-events-none absolute top-3 left-3 text-[10px] tracking-[0.22em] uppercase text-cream/85 bg-black/50 backdrop-blur-sm border border-white/10 rounded-full px-2.5 py-1 font-mono">{slot}</div>
                       <div className="pointer-events-none absolute top-3 right-3 grid place-items-center h-9 w-9 rounded-full bg-[color:var(--lime)] text-[color:var(--bg-main)] opacity-0 group-hover:opacity-100 transition-all duration-300">
@@ -176,7 +181,7 @@ function ProjectPage() {
                   >
                     <div className="absolute top-3 left-3 text-[10px] tracking-[0.22em] uppercase text-muted-soft font-mono">{slot}</div>
                     <div>
-                      <div className="text-[10px] tracking-[0.28em] uppercase text-[color:var(--lime)]/80">Coming Soon</div>
+                      <div className="text-[10px] tracking-[0.28em] uppercase text-[color:var(--lime)]/80">Bientôt disponible</div>
                       <p className="mt-2 text-sm text-muted-soft leading-relaxed">
                         {p.carousel!.placeholders[i] ?? "Bientôt disponible"}
                       </p>
@@ -189,7 +194,7 @@ function ProjectPage() {
             <div className="mt-8 columns-1 sm:columns-2 gap-6 [column-fill:_balance]">
               {gallery.map((g, i) => {
                 const num = String(fileNumber(g.url)).padStart(2, "0");
-                const label = titleFromUrl(g.url, p.slug);
+                const label = captionFromAlt(g.alt);
                 return (
                   <button
                     type="button"
@@ -198,7 +203,7 @@ function ProjectPage() {
                     className="group relative mb-6 block w-full break-inside-avoid rounded-2xl overflow-hidden border border-soft bg-card-soft cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--lime)] transition-all hover:-translate-y-1 hover:border-[color:var(--lime)]/55 hover:shadow-[0_30px_70px_-30px_rgba(182,214,90,0.45)]"
                     aria-label={`Agrandir ${label}`}
                   >
-                    <img src={g.url} alt={g.alt} loading="lazy" className="w-full h-auto block transition-transform duration-700 group-hover:scale-[1.03]" />
+                    <img src={g.url} alt={g.alt} loading="lazy" decoding="async" className="w-full h-auto block transition-transform duration-700 group-hover:scale-[1.03]" />
                     {/* hover overlay */}
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     <div className="pointer-events-none absolute top-3 left-3 text-[10px] tracking-[0.22em] uppercase text-cream/85 bg-black/50 backdrop-blur-sm border border-white/10 rounded-full px-2.5 py-1 font-mono">
@@ -231,11 +236,11 @@ function ProjectPage() {
       <section className="px-5 md:px-12 lg:px-[72px] py-16 border-t border-soft">
         <div className="mx-auto max-w-[1280px] grid md:grid-cols-2 gap-4">
           <Link to="/projects/$slug" params={{ slug: prev.slug }} className="group rounded-2xl border border-soft bg-card-soft p-6 hover:border-[color:var(--lime)]/55 transition-all">
-            <div className="text-xs tracking-[0.22em] uppercase text-muted-soft flex items-center gap-2"><ArrowLeft className="h-3.5 w-3.5" /> Previous</div>
+            <div className="text-xs tracking-[0.22em] uppercase text-muted-soft flex items-center gap-2"><ArrowLeft className="h-3.5 w-3.5" /> Précédent</div>
             <div className="mt-2 text-xl font-semibold text-cream group-hover:text-[color:var(--lime)]">{prev.title}</div>
           </Link>
           <Link to="/projects/$slug" params={{ slug: next.slug }} className="group rounded-2xl border border-soft bg-card-soft p-6 md:text-right hover:border-[color:var(--lime)]/55 transition-all">
-            <div className="text-xs tracking-[0.22em] uppercase text-muted-soft flex md:justify-end items-center gap-2">Next <ArrowRight className="h-3.5 w-3.5" /></div>
+            <div className="text-xs tracking-[0.22em] uppercase text-muted-soft flex md:justify-end items-center gap-2">Suivant <ArrowRight className="h-3.5 w-3.5" /></div>
             <div className="mt-2 text-xl font-semibold text-cream group-hover:text-[color:var(--lime)]">{next.title}</div>
           </Link>
         </div>

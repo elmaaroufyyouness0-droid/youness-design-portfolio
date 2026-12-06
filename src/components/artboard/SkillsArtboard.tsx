@@ -10,10 +10,10 @@ const disciplines = [
 
 const tools = ["Adobe Illustrator", "Adobe Photoshop", "Adobe InDesign"];
 const craft = [
-  "Brand Identity",
-  "Packaging Design",
-  "Print Design",
-  "Poster Design",
+  "Identité visuelle",
+  "Design packaging",
+  "Design print",
+  "Affiches",
   "Mise en page",
   "Prépresse",
   "Retouche photo",

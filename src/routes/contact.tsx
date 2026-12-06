@@ -20,19 +20,19 @@ export const Route = createFileRoute("/contact")({
 });
 
 const requestTypes = [
-  "Freelance project",
+  "Projet freelance",
   "Opportunité professionnelle",
   "Collaboration",
-  "Logo design",
-  "Social media design",
-  "Poster / Flyer design",
-  "Branding / Identity",
-  "Packaging design",
-  "Print design",
-  "Other",
+  "Création de logo",
+  "Design pour les réseaux sociaux",
+  "Affiche / flyer",
+  "Branding / identité visuelle",
+  "Design packaging",
+  "Design print",
+  "Autre",
 ];
 
-const contactMethods = ["WhatsApp", "Email", "Phone call"];
+const contactMethods = ["WhatsApp", "E-mail", "Appel téléphonique"];
 
 type FormState = {
   fullName: string;
@@ -78,10 +78,8 @@ function ContactPage() {
     return Object.keys(e).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!validate()) return;
-    const msg = [
+  const buildMessage = () =>
+    [
       "Bonjour Youness, j'ai une demande depuis votre portfolio.",
       "",
       `Nom:\n${form.fullName}`,
@@ -93,8 +91,23 @@ function ContactPage() {
       `Délai:\n${form.deadline || "—"}`,
       `Méthode de contact préférée:\n${form.contactMethod}`,
     ].join("\n\n");
-    const url = `${links.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+  const mailtoHref = () => {
+    const subject = `Demande depuis le portfolio — ${form.requestType || "Contact"}`;
+    return `${links.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildMessage())}`;
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!validate()) return;
+    const url = `${links.whatsapp}?text=${encodeURIComponent(buildMessage())}`;
     window.open(url, "_blank", "noopener,noreferrer");
+    setSent(true);
+  };
+
+  const handleEmail = () => {
+    if (!validate()) return;
+    window.location.href = mailtoHref();
     setSent(true);
   };
 
@@ -133,8 +146,15 @@ function ContactPage() {
                   </div>
                   <h2 className="mt-6 text-2xl md:text-3xl font-semibold text-cream">Merci pour votre demande.</h2>
                   <p className="mt-3 text-muted-soft">Je vous répondrai dès que possible.</p>
-                  <p className="mt-2 text-sm text-muted-soft">Votre message WhatsApp s'est ouvert dans une nouvelle fenêtre — cliquez sur envoyer pour finaliser.</p>
+                  <p className="mt-2 text-sm text-muted-soft">Votre message s'est ouvert dans WhatsApp ou dans votre messagerie — cliquez sur envoyer pour finaliser.</p>
+                  <p className="mt-2 text-sm text-muted-soft">WhatsApp ne s’est pas ouvert ? Envoyez le même message par e-mail.</p>
                   <div className="mt-8 flex flex-wrap gap-3 justify-center">
+                    <a
+                      href={mailtoHref()}
+                      className="inline-flex items-center gap-2 rounded-full border border-soft bg-card-soft px-5 py-3 text-sm font-semibold hover:bg-white/10 transition-all"
+                    >
+                      <Mail className="h-4 w-4" /> Envoyer par e-mail
+                    </a>
                     <button
                       onClick={() => { setSent(false); setForm(initial); }}
                       className="inline-flex items-center gap-2 rounded-full border border-soft bg-card-soft px-5 py-3 text-sm font-semibold hover:bg-white/10 transition-all"
@@ -221,7 +241,14 @@ function ContactPage() {
                     type="submit"
                     className="mt-2 group inline-flex items-center justify-center gap-2 rounded-full bg-[color:var(--lime)] text-[color:var(--bg-main)] px-7 py-4 text-sm font-semibold shadow-[0_20px_60px_-20px_rgba(182,214,90,0.6)] hover:bg-[color:var(--green)] hover:-translate-y-0.5 hover:shadow-[0_30px_80px_-20px_rgba(182,214,90,0.75)] transition-all"
                   >
-                    Envoyer ma demande <Send className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-0.5" />
+                    Envoyer via WhatsApp <Send className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-0.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleEmail}
+                    className="-mt-2 inline-flex items-center justify-center gap-2 rounded-full border border-soft bg-card-soft px-7 py-3.5 text-sm font-semibold text-cream hover:bg-white/10 hover:-translate-y-0.5 transition-all"
+                  >
+                    <Mail className="h-4 w-4" /> Envoyer par e-mail
                   </button>
 
                   <p className="text-xs text-muted-soft leading-relaxed">

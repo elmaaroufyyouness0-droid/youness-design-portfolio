@@ -18,16 +18,16 @@ function NotFoundComponent() {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">Page introuvable</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+          La page que vous cherchez n’existe pas ou a été déplacée.
         </p>
         <div className="mt-6">
           <Link
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Go home
+            Retour à l’accueil
           </Link>
         </div>
       </div>
@@ -46,10 +46,10 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+          Cette page ne s’est pas chargée
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+          Une erreur est survenue. Vous pouvez réessayer ou revenir à l’accueil.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -59,13 +59,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Try again
+            Réessayer
           </button>
           <a
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            Go home
+            Retour à l’accueil
           </a>
         </div>
       </div>
@@ -78,16 +78,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "EL MAAROUFY YOUNESS — Graphic Designer Portfolio" },
-      { name: "description", content: "Portfolio de EL MAAROUFY YOUNESS, Graphic Designer Junior et stagiaire en deuxième année de formation en Infographie Prépresse à l’institut CMC BMK, spécialisé en branding, print design, packaging et posters." },
+      { title: "EL MAAROUFY YOUNESS — Portfolio de designer graphique" },
+      { name: "description", content: "Portfolio de EL MAAROUFY YOUNESS, designer graphique junior et stagiaire en deuxième année de formation en Infographie Prépresse à l’institut CMC BMK, spécialisé en branding, print design, packaging et posters." },
       { name: "keywords", content: "Graphic Designer, Infographie Prépresse, Portfolio, Branding, Packaging Design, Print Design, Poster Design, Béni Mellal, CMC BMK, Graphic Design Morocco" },
       { name: "author", content: "EL MAAROUFY YOUNESS" },
-      { property: "og:title", content: "EL MAAROUFY YOUNESS — Graphic Designer Portfolio" },
-      { property: "og:description", content: "Portfolio de EL MAAROUFY YOUNESS, Graphic Designer Junior et stagiaire en deuxième année de formation en Infographie Prépresse à l’institut CMC BMK, spécialisé en branding, print design, packaging et posters." },
+      { property: "og:title", content: "EL MAAROUFY YOUNESS — Portfolio de designer graphique" },
+      { property: "og:description", content: "Portfolio de EL MAAROUFY YOUNESS, designer graphique junior et stagiaire en deuxième année de formation en Infographie Prépresse à l’institut CMC BMK, spécialisé en branding, print design, packaging et posters." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: "EL MAAROUFY YOUNESS — Graphic Designer Portfolio" },
-      { name: "twitter:description", content: "Portfolio de EL MAAROUFY YOUNESS, Graphic Designer Junior et stagiaire en deuxième année de formation en Infographie Prépresse à l’institut CMC BMK, spécialisé en branding, print design, packaging et posters." },
+      { name: "twitter:title", content: "EL MAAROUFY YOUNESS — Portfolio de designer graphique" },
+      { name: "twitter:description", content: "Portfolio de EL MAAROUFY YOUNESS, designer graphique junior et stagiaire en deuxième année de formation en Infographie Prépresse à l’institut CMC BMK, spécialisé en branding, print design, packaging et posters." },
       { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/39159e0a-198c-4388-a39d-a5f94a6c5523/id-preview-e9c0e585--8b2753d9-e8ba-41f0-ad8e-1acb84ecc816.lovable.app-1782229029348.png" },
       { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/39159e0a-198c-4388-a39d-a5f94a6c5523/id-preview-e9c0e585--8b2753d9-e8ba-41f0-ad8e-1acb84ecc816.lovable.app-1782229029348.png" },
     ],
@@ -106,7 +106,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="fr">
       <head>
         <HeadContent />
       </head>

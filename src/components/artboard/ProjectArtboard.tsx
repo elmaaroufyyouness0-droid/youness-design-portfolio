@@ -4,7 +4,7 @@ import { ArrowUpRight, Expand } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
 import { Lightbox } from "@/components/site/Lightbox";
 import { ComingSoon } from "@/components/site/ComingSoon";
-import { sortGallery, fileNumber, titleFromUrl } from "@/lib/imageMeta";
+import { sortGallery, fileNumber, captionFromAlt } from "@/lib/imageMeta";
 import { accentOf, CONTAIN_SLUGS, artboardId, artboardNumber } from "@/lib/portfolio";
 import type { Project } from "@/lib/projects";
 
@@ -27,7 +27,7 @@ export function ProjectArtboard({ p, index, total }: { p: Project; index: number
         <Reveal className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2" y={18}>
           <div className="flex items-center gap-3">
             <span className="tech-label" style={{ color: accent }}>
-              Artboard {num} / {String(total).padStart(2, "0")}
+              Planche {num} / {String(total).padStart(2, "0")}
             </span>
             <span aria-hidden="true" className="h-2 w-2 rounded-full" style={{ background: accent }} />
           </div>
@@ -53,7 +53,7 @@ export function ProjectArtboard({ p, index, total }: { p: Project; index: number
               style={{ borderColor: `${accent}66`, color: accent }}
             >
               <span className="h-1.5 w-1.5 rounded-full animate-pulse" style={{ background: accent }} />
-              {p.comingSoon.badge ?? "In Progress"}
+              {p.comingSoon.badge ?? "En cours"}
             </span>
           ) : null}
         </Reveal>
@@ -71,7 +71,7 @@ export function ProjectArtboard({ p, index, total }: { p: Project; index: number
                 className={`w-full ${contain || p.comingSoon ? "h-auto max-h-[70vh] object-contain p-6 md:p-12" : "h-auto"}`}
               />
               <figcaption className="absolute left-4 top-4 tech-label rounded-full border border-white/12 bg-black/55 px-2.5 py-1 text-cream/85 backdrop-blur-sm">
-                {num} · Cover
+                {num} · Couverture
               </figcaption>
             </figure>
           </Reveal>
@@ -120,7 +120,7 @@ export function ProjectArtboard({ p, index, total }: { p: Project; index: number
                     aria-label={`Agrandir ${g.alt}`}
                     className="group relative aspect-square w-full overflow-hidden rounded-2xl border border-soft bg-card-soft transition-all duration-500 hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--lime)]"
                   >
-                    <img src={g.url} alt={g.alt} loading="lazy" className="absolute inset-0 h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.04]" />
+                    <img src={g.url} alt={g.alt} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.04]" />
                     <span className="tech-label absolute left-3 top-3 rounded-full border border-white/12 bg-black/55 px-2 py-1 text-cream/85">{slot}</span>
                   </button>
                 );
@@ -129,7 +129,7 @@ export function ProjectArtboard({ p, index, total }: { p: Project; index: number
                 <div key={`slot-${slot}`} className="relative grid aspect-square place-items-center rounded-2xl border border-dashed border-soft bg-card-soft/60 px-5 text-center">
                   <span className="tech-label absolute left-3 top-3 text-muted-soft">{slot}</span>
                   <div>
-                    <div className="tech-label" style={{ color: accent }}>Coming Soon</div>
+                    <div className="tech-label" style={{ color: accent }}>Bientôt disponible</div>
                     <p className="mt-2 text-sm text-muted-soft leading-relaxed">
                       {p.carousel!.placeholders[i] ?? "Bientôt disponible"}
                     </p>
@@ -148,7 +148,7 @@ export function ProjectArtboard({ p, index, total }: { p: Project; index: number
             </div>
             <div className="mt-6 grid gap-5 md:gap-6 sm:grid-cols-2">
               {gallery.map((g, i) => {
-                const label = titleFromUrl(g.url, p.slug);
+                const label = captionFromAlt(g.alt);
                 const wide = i === 0 && gallery.length > 2;
                 return (
                   <button

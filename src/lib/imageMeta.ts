@@ -27,3 +27,9 @@ export function sortGallery<T extends GalleryItem>(items: T[]): T[] {
     (a, b) => (a.order ?? fileNumber(a.url)) - (b.order ?? fileNumber(b.url)),
   );
 }
+/** Readable caption from an image's alt text ("Project — detail" -> "detail"). */
+export function captionFromAlt(alt: string): string {
+  const parts = alt.split(" — ");
+  const last = parts.length > 1 ? parts.slice(1).join(" — ") : alt;
+  return last.charAt(0).toUpperCase() + last.slice(1);
+}

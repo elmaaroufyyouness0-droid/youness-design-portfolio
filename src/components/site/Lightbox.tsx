@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { X, ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
-import { titleFromUrl } from "@/lib/imageMeta";
+import { captionFromAlt } from "@/lib/imageMeta";
 
 export type LightboxImage = { url: string; alt: string };
 
@@ -32,8 +32,7 @@ export function Lightbox({ images, index, onClose, onIndex, projectTitle, projec
 
   const img = images[index];
   if (!img) return null;
-  const generatedTitle = titleFromUrl(img.url, projectSlug);
-  const title = generatedTitle.toLowerCase() === "page" ? img.alt : generatedTitle;
+  const title = captionFromAlt(img.alt);
   const counter = `${String(index + 1).padStart(2, "0")} / ${String(images.length).padStart(2, "0")}`;
 
   return (
@@ -55,7 +54,7 @@ export function Lightbox({ images, index, onClose, onIndex, projectTitle, projec
       {/* Close */}
       <button
         onClick={(e) => { e.stopPropagation(); onClose(); }}
-        aria-label="Close"
+        aria-label="Fermer"
         className="absolute top-3 right-3 md:top-6 md:right-6 z-10 grid place-items-center h-11 w-11 rounded-full bg-white/10 hover:bg-[color:var(--lime)] hover:text-[color:var(--bg-main)] text-cream border border-white/15 transition-all animate-[fade-in_.5s_ease-out_.15s_both]"
       >
         <X className="h-5 w-5" />
@@ -65,7 +64,7 @@ export function Lightbox({ images, index, onClose, onIndex, projectTitle, projec
       {images.length > 1 && (
         <button
           onClick={(e) => { e.stopPropagation(); onIndex((index - 1 + images.length) % images.length); }}
-          aria-label="Previous image"
+          aria-label="Image précédente"
           className="absolute left-2 md:left-6 z-10 grid place-items-center h-12 w-12 md:h-14 md:w-14 rounded-full bg-white/10 hover:bg-[color:var(--lime)] hover:text-[color:var(--bg-main)] text-cream border border-white/15 transition-all"
         >
           <ChevronLeft className="h-6 w-6" />
@@ -81,6 +80,7 @@ export function Lightbox({ images, index, onClose, onIndex, projectTitle, projec
           key={img.url}
           src={img.url}
           alt={img.alt}
+          decoding="async"
           className="max-w-[92vw] max-h-[68vh] md:max-h-[70vh] object-contain rounded-2xl shadow-[0_40px_120px_-20px_rgba(0,0,0,0.8)] border border-white/10 animate-[lb-zoom_.4s_cubic-bezier(.2,.7,.2,1)_both]"
         />
         {/* Details panel */}
@@ -102,7 +102,7 @@ export function Lightbox({ images, index, onClose, onIndex, projectTitle, projec
       {images.length > 1 && (
         <button
           onClick={(e) => { e.stopPropagation(); onIndex((index + 1) % images.length); }}
-          aria-label="Next image"
+          aria-label="Image suivante"
           className="absolute right-2 md:right-6 z-10 grid place-items-center h-12 w-12 md:h-14 md:w-14 rounded-full bg-white/10 hover:bg-[color:var(--lime)] hover:text-[color:var(--bg-main)] text-cream border border-white/15 transition-all"
         >
           <ChevronRight className="h-6 w-6" />

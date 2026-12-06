@@ -78,7 +78,7 @@ export function GlobalNav() {
             <span className="font-bold tracking-tight text-cream text-sm md:text-[15px]">
               EL MAAROUFY <span className="text-[color:var(--lime)]">YOUNESS</span>
             </span>
-            <span className="hidden lg:inline tech-label text-muted-soft">Graphic Designer</span>
+            <span className="hidden lg:inline tech-label text-muted-soft">Designer graphique</span>
           </Link>
 
           <nav aria-label="Sections du portfolio" className="hidden md:flex items-center gap-7">

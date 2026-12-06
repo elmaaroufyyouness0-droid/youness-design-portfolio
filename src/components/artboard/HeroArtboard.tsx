@@ -47,8 +47,8 @@ export function HeroArtboard({ count }: { count: number }) {
 
       <div className="artboard-inner relative z-10 w-full">
         <div className="flex items-center justify-between gap-4 border-b border-soft pb-4">
-          <span className="tech-label text-[color:var(--lime)]">Artboard 00 — Cover</span>
-          <span className="tech-label text-muted-soft hidden sm:inline">Portfolio 2026 · Graphic Design</span>
+          <span className="tech-label text-[color:var(--lime)]">Planche 00 — Couverture</span>
+          <span className="tech-label text-muted-soft hidden sm:inline">Portfolio 2026 · Design graphique</span>
           <span className="tech-label text-muted-soft">{String(count).padStart(2, "0")} projets</span>
         </div>
 
@@ -64,7 +64,7 @@ export function HeroArtboard({ count }: { count: number }) {
         <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end border-t border-soft pt-8">
           <div className="parallax-layer" style={{ ["--depth" as string]: "8px" }}>
             <p className="hero-line text-xl md:text-3xl font-medium text-cream" style={{ animationDelay: "440ms" }}>
-              Graphic Designer Junior <span className="text-muted-soft">/</span> Infographie Prépresse
+              Designer graphique junior <span className="text-muted-soft">/</span> Infographie prépresse
             </p>
             <p className="hero-line mt-4 max-w-[620px] text-base md:text-lg text-muted-soft leading-relaxed" style={{ animationDelay: "560ms" }}>
               Stagiaire en deuxième année de formation en Infographie Prépresse à l’institut CMC BMK, passionné par le branding,
